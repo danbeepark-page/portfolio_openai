@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Danbee Park</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#00E09A;--dark:#0D0D0D;--gray:#888;--lgray:#F6F6F6;--mgray:#E0E0E0;--white:#fff;--border:#E8E8E8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Syne',sans-serif;background:#fff;color:var(--dark);}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 64px;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+  nav .nav-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;}
+  nav .nav-links{display:flex;gap:28px;}
+  nav .nav-links a{text-decoration:none;color:var(--gray);font-size:12px;font-family:'Syne',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:.2s;}
+  nav .nav-links a:hover{color:var(--dark);}
+  .cover{min-height:100vh;padding:140px 64px 80px;display:flex;flex-direction:column;justify-content:center;position:relative;}
+  .cover-portfolio{position:absolute;top:28px;right:64px;font-family:'Syne',sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);}
+  .cover-role{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:20px;font-weight:500;}
+  .cover-name-ko{font-family:'Syne',sans-serif;font-size:56px;font-weight:800;line-height:1.05;margin-bottom:4px;}
+  .cover-name-en{font-family:'Syne',sans-serif;font-size:22px;font-weight:400;color:var(--gray);margin-bottom:10px;}
+  .cover-org{font-size:13px;color:var(--gray);margin-bottom:40px;}
+  .dg{width:40px;height:1.5px;background:var(--green);margin-bottom:28px;}
+  .db{width:40px;height:1.5px;background:var(--border);margin-bottom:28px;}
+  .cover-desc{font-size:15px;line-height:1.9;color:#555;margin-bottom:48px;}
+  .cover-cl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:14px;font-weight:500;}
+  .comp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:40px;}
+  .comp-card{border:0.5px solid var(--border);border-radius:12px;padding:18px 20px;}
+  .comp-title{font-size:13px;font-weight:700;margin-bottom:6px;}
+  .comp-desc{font-size:12px;color:var(--gray);line-height:1.65;}
+  .cover-tools{font-size:12px;color:var(--gray);letter-spacing:.04em;border-top:0.5px solid var(--border);padding-top:20px;}
+  .cover-tools span{color:#ccc;margin:0 6px;}
+  section{padding:100px 64px;}
+  section.alt{background:var(--lgray);}
+  .sec-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:700;margin-bottom:12px;line-height:1.1;}
+  .sec-desc{font-size:14px;color:var(--gray);line-height:1.85;margin-bottom:12px;}
+  .sec-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--gray);text-decoration:none;border-bottom:0.5px solid var(--border);padding-bottom:2px;margin-bottom:48px;transition:.2s;}
+  .sec-link:hover{color:var(--dark);border-color:var(--dark);}
+  .tl-grid{display:grid;grid-template-columns:140px 1px 1fr;gap:0 24px;padding-bottom:40px;}
+  .tl-date{text-align:right;}
+  .tl-dt{font-size:12px;font-weight:500;margin:0 0 2px;}
+  .tl-tm{font-size:11px;color:var(--gray);margin:0;}
+  .tl-line{display:flex;flex-direction:column;align-items:center;}
+  .tl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+  .tl-dot.a{background:var(--green);}
+  .tl-dot.i{background:var(--mgray);}
+  .tl-con{flex:1;width:1px;background:var(--border);}
+  .tl-role{font-size:14px;font-weight:700;margin:0 0 2px;}
+  .tl-sub{font-size:12px;color:var(--green);font-weight:500;margin:0 0 10px;}
+  .tl-ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;}
+  .tl-li{font-size:13px;color:#555;line-height:1.65;padding-left:14px;position:relative;}
+  .tl-li::before{content:'·';position:absolute;left:0;color:var(--mgray);}
+  .tl-li.g::before{color:var(--green);}
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:60px;}
+  .work-card{border:0.5px solid var(--border);border-radius:12px;padding:24px;}
+  .wl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:12px;font-weight:600;}
+  .wul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .wli{font-size:13px;color:#555;line-height:1.65;padding-left:12px;position:relative;}
+  .wli::before{content:'–';position:absolute;left:0;color:var(--mgray);}
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:60px;}
+  .kpi-card{border:0.5px solid var(--border);border-radius:12px;padding:24px 20px;position:relative;overflow:hidden;}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green);}
+  .kn{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--green);}
+  .ks{font-size:12px;font-weight:700;margin-top:4px;}
+  .kd{font-size:11px;color:var(--gray);margin-top:3px;}
+  .proj-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;font-weight:500;}
+  .proj-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:8px;}
+  .proj-meta{font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:28px;}
+  .proj-meta .role-em{color:var(--green);font-weight:600;}
+  .story-block{margin-bottom:28px;}
+  .story-num{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:6px;}
+  .story-title{font-size:14px;font-weight:700;margin-bottom:10px;}
+  .story-body{font-size:13px;color:#555;line-height:1.8;}
+  .story-body a{color:var(--green);text-decoration:none;border-bottom:0.5px solid var(--green);}
+  .story-body a:hover{opacity:0.7;}
+  .article-links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .article-link{font-size:11px;color:var(--gray);text-decoration:none;border:0.5px solid var(--border);border-radius:100px;padding:4px 12px;transition:.2s;}
+  .article-link:hover{border-color:var(--green);color:var(--green);}
+  .result-block{background:var(--lgray);border-radius:12px;padding:24px 28px;margin-bottom:12px;}
+  .result-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:14px;}
+  .result-item{font-size:14px;color:var(--dark);line-height:1.8;margin-bottom:8px;}
+  .result-item:last-child{margin-bottom:0;}
+  .result-item .num{color:var(--green);font-weight:700;font-family:'Syne',sans-serif;}
+  .learning-block{border:0.5px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:24px;}
+  .learning-title{font-size:13px;font-weight:700;margin-bottom:10px;}
+  .learning-body{font-size:13px;color:#555;line-height:1.8;}
+  .flow-row{display:grid;gap:0;margin-bottom:24px;border:0.5px solid var(--border);border-radius:12px;overflow:hidden;}
+  .f4{grid-template-columns:repeat(4,1fr);}
+  .f3{grid-template-columns:repeat(3,1fr);}
+  .fc{padding:20px 18px;border-right:0.5px solid var(--border);}
+  .fc:last-child{border-right:none;}
+  .fl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;font-weight:600;}
+  .ft{font-size:12px;font-weight:700;margin-bottom:6px;}
+  .fd{font-size:12px;color:var(--gray);line-height:1.65;}
+  .role-box{border:0.5px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:12px;}
+  .rl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:12px;font-weight:500;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-size:12px;color:#555;border:0.5px solid var(--border);border-radius:100px;padding:4px 12px;}
+  .res-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
+  .res-card{background:var(--lgray);border-radius:12px;padding:20px 24px;}
+  .rsl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:8px;}
+  .rsl.gn{color:var(--green);}
+  .rsl.gy{color:var(--gray);}
+  .rst{font-size:13px;font-weight:700;margin-bottom:6px;}
+  .rsd{font-size:12px;color:var(--gray);line-height:1.7;}
+  .insight-box{border-left:2px solid var(--green);padding:16px 20px;margin-bottom:28px;background:var(--lgray);border-radius:0 8px 8px 0;}
+  .insight-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:6px;}
+  .insight-text{font-size:13px;color:#555;line-height:1.8;}
+  footer{background:var(--dark);color:var(--white);padding:60px 64px;display:flex;align-items:center;justify-content:space-between;}
+  .fn{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;}
+  .fn em{color:var(--green);font-style:normal;}
+  .fi{font-size:13px;color:var(--gray);line-height:2;text-align:right;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Danbee Park · Growth</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#growth">Growth Stack</a>
+    <a href="#kcampus">K-campus</a>
+    <a href="#project01">GKS Campaign</a>
+    <a href="#project02">E-Com & CRM</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <span class="cover-portfolio">Portfolio</span>
+  <p class="cover-role">Growth Marketing Manager · 9 yrs · Korea Market</p>
+  <h1 class="cover-name-ko">Danbee Park</h1>
+  <p class="cover-org">JoongAng Ilbo · Digital Team · Marketing PM (Acting Team Lead)</p>
+  <div class="dg"></div>
+  <p class="cover-desc">I built the full growth engine for a new global platform — from zero to 450K MAU. Owned acquisition, experimentation, paid channels, creator programs, retention, and monetization end-to-end. I work from data, build hypotheses, run tests fast, and turn learnings into repeatable playbooks.</p>
+  <p class="cover-cl">Areas of Ownership</p>
+  <div class="comp-grid">
+    <div class="comp-card"><p class="comp-title">Growth Engine Build</p><p class="comp-desc">0 → 450K MAU platform growth<br>Full-stack ownership from day one</p></div>
+    <div class="comp-card"><p class="comp-title">Paid Channels & Experiments</p><p class="comp-desc">TikTok · Google · YouTube · Reddit<br>CVR-based budget optimization</p></div>
+    <div class="comp-card"><p class="comp-title">Experimentation & Analytics</p><p class="comp-desc">Hypothesis → test → playbook cycles<br>GA4 + SQL · KPI framework design</p></div>
+    <div class="comp-card"><p class="comp-title">Creator & Partner Programs</p><p class="comp-desc">GKS creator activation · MCN<br>Amorepacific · SKT · NYT</p></div>
+  </div>
+  <p class="cover-tools">TikTok Ads <span>·</span> Google Ads <span>·</span> GA4 <span>·</span> SQL <span>·</span> GTM <span>·</span> BigQuery</p>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+  <h2 class="sec-title">Experience</h2>
+  <div class="tl-grid">
+    <div class="tl-date"><p class="tl-dt">Jul 2023 – Present</p><p class="tl-tm">Digital Team</p></div>
+    <div class="tl-line"><div class="tl-dot a"></div><div class="tl-con"></div></div>
+    <div>
+      <p class="tl-role">Marketing PM · Acting Team Lead</p>
+      <p class="tl-sub">Growth Owner · Experimentation · Paid Channels · Creator Programs · Monetization</p>
+      <ul class="tl-ul">
+        <li class="tl-li g">Built the full growth engine for K-campus from scratch — strategy, channel mix, paid media, KPI framework, and reporting cadence — scaling MAU from 100K to 450K</li>
+        <li class="tl-li g">Ran rapid test-and-learn cycles across acquisition funnels: defined hypotheses, measured results, and shipped learnings into repeatable playbooks</li>
+        <li class="tl-li g">Managed paid channels across TikTok, Google, YouTube, and Reddit — CVR-based budget reallocation drove daily new users +166% (28 → 74.6/day)</li>
+        <li class="tl-li g">Built and led creator programs (GKS campaign, Shutterbrity ambassadors) spanning 90+ countries across TikTok and Instagram Reels</li>
+        <li class="tl-li g">Led joint campaigns with SKT, Amorepacific, Woori Bank, Ministry of Justice; grew digital ad revenue 2.9x through brand partner programs</li>
+        <li class="tl-li g">Collaborated with engineering and data teams to instrument tracking, validate event schemas, and automate performance reporting pipelines</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tl-grid">
+    <div class="tl-date"><p class="tl-dt">Jan 2023 – Jun 2023</p><p class="tl-tm">Strategic Business</p></div>
+    <div class="tl-line"><div class="tl-dot i"></div><div class="tl-con"></div></div>
+    <div>
+      <p class="tl-role">Assistant Manager · External Partnerships</p>
+      <ul class="tl-ul">
+        <li class="tl-li">Developed new B2B partnership pipeline targeting incremental revenue opportunities</li>
+        <li class="tl-li">PM for co-branded offline event with Busan City and SK Group — managed VIP communications and overall operations</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tl-grid">
+    <div class="tl-date"><p class="tl-dt">Nov 2017 – Dec 2022</p><p class="tl-tm">Content Marketing</p></div>
+    <div class="tl-line"><div class="tl-dot i"></div><div class="tl-con"></div></div>
+    <div>
+      <p class="tl-role" style="margin-bottom:10px;">Content Marketer → Global Marketing Coordinator → E-Commerce Marketing</p>
+      <ul class="tl-ul">
+        <li class="tl-li">E-Commerce: managed KRW 210M+ annual sales; introduced subscription-based retention model via Naver Smart Store → B2C revenue +11%, transactions +20% (first among Korean media companies)</li>
+        <li class="tl-li">Built segment-based email and DM workflows using behavioral data; built KakaoTalk open channel as a daily content CRM touchpoint</li>
+        <li class="tl-li">New York Times global partnership coordinator — co-developed joint marketing strategies and led reader engagement campaigns</li>
+        <li class="tl-li">Korea JoongAng Daily 20th anniversary campaign — social followers +104%</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tl-grid" style="padding-bottom:0;">
+    <div class="tl-date"><p class="tl-dt">Nov 2016 – Apr 2017</p><p class="tl-tm">Kantar Korea</p></div>
+    <div class="tl-line"><div class="tl-dot i"></div></div>
+    <div>
+      <p class="tl-role">Brand Consulting Intern</p>
+      <ul class="tl-ul"><li class="tl-li">Consumer research and data analysis for Incheon Airport, Korea Tourism Organization, KOTRA</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH STACK -->
+<section id="growth">
+  <h2 class="sec-title">Growth Stack — How I Work</h2>
+  <p class="sec-desc">Growth is a system, not a campaign. Here's how I've built and run it — from instrumentation and experimentation to paid channels, creator programs, and monetization.</p>
+  <div class="db"></div>
+  <div class="work-grid">
+    <div class="work-card">
+      <p class="wl">Experimentation & Funnel Optimization</p>
+      <ul class="wul">
+        <li class="wli">Designed hypothesis-driven experiments across acquisition, activation, and retention — defined test parameters, set measurement frameworks, and turned results into playbooks</li>
+        <li class="wli">Mapped full user journey via GA4 + SQL; identified drop-off points and deployed re-engagement flows → return visit rate +20%</li>
+        <li class="wli">Established weekly KPI cadence and reporting infrastructure, shortening iteration cycles across the team</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <p class="wl">Paid Channel Management</p>
+      <ul class="wul">
+        <li class="wli">Owned paid acquisition across TikTok, Google Search, YouTube, and Reddit — managed budget, creative testing, and bid strategy end-to-end</li>
+        <li class="wli">Ran country-level targeting experiments; grew daily new user avg. 28 → 74.6 (+166%)</li>
+        <li class="wli">Optimized CVR-based budget reallocation across channels; reduced CPC 28 → 15 KRW (–46%)</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <p class="wl">Creator & Influencer Programs</p>
+      <ul class="wul">
+        <li class="wli">Conceived and led GKS creator activation across 90+ countries — short-form video (TikTok, Reels) drove organic acquisition surge</li>
+        <li class="wli">Built Shutterbrity ambassador program: creator selection, briefing, content review, and performance tracking</li>
+        <li class="wli">Managed MCN partner relationships; coordinated creator deliverables and campaign reporting</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <p class="wl">Analytics & Data Infrastructure</p>
+      <ul class="wul">
+        <li class="wli">Extracted and analyzed user-level raw data via GA4 and SQL — country, channel, behavior, and funnel stage</li>
+        <li class="wli">Collaborated with engineering to instrument event tracking, validate schemas, and automate reporting pipelines</li>
+        <li class="wli">Built data-informed media planning system; grew digital ad revenue 2.9x through structured partner programs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kn">450K</div><div class="ks">Peak MAU</div><div class="kd">0 → 450K from launch</div></div>
+    <div class="kpi-card"><div class="kn">+166%</div><div class="ks">Daily New Users</div><div class="kd">28 → 74.6 / day</div></div>
+    <div class="kpi-card"><div class="kn">+20%</div><div class="ks">Return Visit Rate</div><div class="kd">Funnel & retention optimization</div></div>
+  </div>
+
+  <div class="insight-box">
+    <p class="insight-label">How I think about growth</p>
+    <p class="insight-text">I don't separate "performance" from "product" from "content." The best growth moments I've seen happen when all three are in sync — a piece of content surfaces the right audience, a paid channel brings them in efficiently, and the product experience keeps them coming back. My job is to find where those three connect and make it repeatable.</p>
+  </div>
+</section>
+
+<!-- K-CAMPUS -->
+<section id="kcampus" class="alt">
+  <h2 class="sec-title">K-campus — Full-Funnel Growth Ownership</h2>
+  <p class="sec-desc">K-campus is JoongAng Ilbo's global study-in-Korea platform. I was brought in as Marketing PM with full ownership of growth — from building the measurement stack and designing the channel strategy, to running paid media, creator programs, and brand partnerships. Scaled MAU from 100K to 450K.</p>
+  <a href="https://kcampus.kr/ko" target="_blank" class="sec-link">kcampus.kr <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></a>
+
+  <div class="flow-row f4">
+    <div class="fc"><p class="fl">Measure</p><p class="ft">Analytics Stack</p><p class="fd">GA4 + SQL raw data extraction · KPI framework · Weekly reporting cadence</p></div>
+    <div class="fc"><p class="fl">Acquire</p><p class="ft">Paid + Organic</p><p class="fd">TikTok · Google · YouTube · Reddit · Creator programs · GKS campaign</p></div>
+    <div class="fc"><p class="fl">Activate</p><p class="ft">Funnel Optimization</p><p class="fd">Drop-off analysis · Re-engagement flows · Country/channel-specific messaging</p></div>
+    <div class="fc"><p class="fl">Monetize</p><p class="ft">Revenue Growth</p><p class="fd">Brand partnerships · Ad inventory strategy · Ad revenue +2.9x</p></div>
+  </div>
+
+  <div class="work-grid">
+    <div class="work-card">
+      <p class="wl">Experimentation & Growth</p>
+      <ul class="wul">
+        <li class="wli">Identified 6 high-potential target countries via raw user data analysis; deployed country-specific campaigns</li>
+        <li class="wli">Ran CVR-based paid media rebalancing across channels; daily new users 28 → 74.6 (+166%)</li>
+        <li class="wli">Funnel drop-off analysis → targeted re-engagement flows → return visit rate +20%</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <p class="wl">Creator & Global Campaigns</p>
+      <ul class="wul">
+        <li class="wli">GKS 101 global creator activation — multi-format content (articles, Reels, webinar, Reddit AMA) across 90+ countries</li>
+        <li class="wli">Shutterbrity ambassador program — UGC pipeline with creator briefing and performance tracking</li>
+        <li class="wli">Cross-border paid campaigns across TikTok, Google, YouTube, Reddit</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <p class="wl">Partnerships & Monetization</p>
+      <ul class="wul">
+        <li class="wli">Joint campaigns with SKT, Amorepacific, Woori Bank, Ministry of Justice</li>
+        <li class="wli">New York Times global media partnership coordination</li>
+        <li class="wli">Data-driven ad inventory strategy → digital ad revenue +2.9x</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <p class="wl">Data & Infrastructure</p>
+      <ul class="wul">
+        <li class="wli">Extracted user-level raw data via GA4 & SQL; built cohort-level performance views by country, channel, and funnel stage</li>
+        <li class="wli">Collaborated with engineering to instrument event tracking and automate reporting</li>
+        <li class="wli">Built weekly KPI cadence that shortened strategy iteration cycles</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kn">MAU +350%</div><div class="ks">100K → 450K</div><div class="kd">Full-year growth</div></div>
+    <div class="kpi-card"><div class="kn">Traffic +417%</div><div class="ks">145K → 750K</div><div class="kd">Monthly traffic</div></div>
+    <div class="kpi-card"><div class="kn">Users +166%</div><div class="ks">28 → 74.6 / day</div><div class="kd">Acquisition acceleration</div></div>
+    <div class="kpi-card"><div class="kn">Retention +20%</div><div class="ks">Return visit rate</div><div class="kd">Funnel optimization</div></div>
+    <div class="kpi-card"><div class="kn">CPC –46%</div><div class="ks">28 → 15 KRW</div><div class="kd">Google Ads</div></div>
+    <div class="kpi-card"><div class="kn">Ad Rev +302%</div><div class="ks">vs. prior year</div><div class="kd">Monetization strategy</div></div>
+  </div>
+</section>
+
+<!-- PROJECT 01: GKS -->
+<section id="project01">
+  <p class="proj-label">Project 01</p>
+  <h2 class="proj-title">'GKS 101' — Global Creator Acquisition Campaign</h2>
+  <p class="proj-meta">Dec 2025 – Feb 2026 · <span class="role-em">Growth PM · Acquisition Experiment</span></p>
+  <div class="db"></div>
+
+  <div class="story-block">
+    <p class="story-num">01</p>
+    <p class="story-title">The Hypothesis Came from Data</p>
+    <p class="story-body">I pulled user-level raw data via GA4 and SQL. By mapping keyword dwell patterns and country-level engagement signals, I spotted a cluster of markets with strong organic interest in 'GKS' — but with near-zero reach in our paid and organic distribution. That gap became the test: if we serve exactly what they're searching for, will they convert?</p>
+  </div>
+
+  <div class="story-block">
+    <p class="story-num">02</p>
+    <p class="story-title">Matching Supply to Demand — At Scale</p>
+    <p class="story-body">I designed a multi-format content campaign that met target audiences at the moment of highest intent — then connected that demand to the platform. GKS scholarship content was produced as editorial articles, scholar interviews, Reels, and a live community Q&amp;A. Channel strategy was segmented by audience behavior (Reddit, Telegram, social organic), while paid channels (Google, YouTube, TikTok) were optimized around high-intent keywords. The creator component extended reach into communities we couldn't buy into directly.</p>
+    <div class="article-links">
+      <a href="https://kcampus.kr/ko/news/soon-to-be-yonsei-graduate-from-india-on-what-s-most-important-when-applying-to-gks-8654" target="_blank" class="article-link">Article ①</a>
+      <a href="https://kcampus.kr/ko/news/vietnamese-undergraduate-gks-student-talks-competition-for-scholarship-spots-8737" target="_blank" class="article-link">Article ②</a>
+      <a href="https://kcampus.kr/ko/news/indonesian-undergraduate-gks-student-shares-journey-to-snu-8688" target="_blank" class="article-link">Article ③</a>
+      <a href="https://kcampus.kr/ko/news/successful-gks-scholars-share-key-insights-interview-experiences-with-hopefuls-in-k-campus-webinar-8959" target="_blank" class="article-link">Article ④</a>
+    </div>
+  </div>
+
+  <div class="story-block">
+    <p class="story-num">03</p>
+    <p class="story-title">Closing the Loop with a Paid Conversion Event</p>
+    <p class="story-body">After building brand awareness across the content cycle, I designed a live webinar as the campaign's conversion activation — a real-time touchpoint that moved users from awareness to action. I led the full process from planning to vendor coordination and operations. This was the platform's first paid B2C conversion structure, which I designed and executed end-to-end.</p>
+  </div>
+
+  <div class="result-block">
+    <p class="result-title">Results</p>
+    <p class="result-item">Daily new users: <span class="num">28 → 74.6</span> during campaign period (+166%)</p>
+    <p class="result-item">Organic traffic surged via multi-channel content distribution across 90+ countries</p>
+    <p class="result-item">First B2C paid conversion event on the platform — successfully executed end-to-end</p>
+  </div>
+</section>
+
+<!-- PROJECT 02: E-Commerce & CRM -->
+<section id="project02" class="alt">
+  <p class="proj-label">Project 02</p>
+  <h2 class="proj-title">Subscription, E-Commerce & Community CRM</h2>
+  <p class="proj-meta">Apr 2020 – Dec 2022 · <span class="role-em">E-Commerce & CRM Marketer</span></p>
+  <div class="db"></div>
+
+  <div class="story-block">
+    <p class="story-num">01</p>
+    <p class="story-title">Subscription Model as a Growth Lever</p>
+    <p class="story-body">I introduced a subscription-based sales model via Naver Smart Store for Korea JoongAng Daily — the first successful case among Korean media companies. The model was built around recurring reader relationships: structured onboarding, engagement nudges, and renewal triggers. Result: B2C revenue +11% and transaction volume +20% within one year.</p>
+  </div>
+
+  <div class="story-block">
+    <p class="story-num">02</p>
+    <p class="story-title">KakaoTalk as a Retention Channel</p>
+    <p class="story-body">I built and operated a KakaoTalk open chat community as a CRM channel — delivering daily curated English news content to subscribers. The channel served as a retention and re-engagement layer, keeping readers warm between visits and routing them back to Korea JoongAng Daily through content-driven conversion. An early example of using a social messaging channel as a structured retention funnel.</p>
+  </div>
+
+  <div class="story-block">
+    <p class="story-num">03</p>
+    <p class="story-title">New York Times Partnership — Global Coordination</p>
+    <p class="story-body">As the New York Times coordination lead, I co-developed joint marketing strategies and managed cross-border campaign logistics tied to major rebranding moments. Campaigns included reader invitation events and anniversary activations — building deep reader relationships, not just impressions. This work trained my ability to navigate global stakeholders while driving local execution.</p>
+  </div>
+
+  <div class="result-block">
+    <p class="result-title">Results</p>
+    <p class="result-item">Subscription model: B2C revenue <span class="num">+11%</span>, transactions <span class="num">+20%</span> within one year</p>
+    <p class="result-item">KakaoTalk CRM: sustained daily engagement and repeat traffic to Korea JoongAng Daily</p>
+    <p class="result-item">20th anniversary campaign: social followers <span class="num">+104%</span></p>
+  </div>
+</section>
+
+<footer>
+  <div class="fn">Danbee <em>Park</em></div>
+  <div class="fi">
+    Growth Marketing Manager<br>
+    JoongAng Ilbo · Digital Team<br>
+    010-4006-2376
+  </div>
+</footer>
+
+</body>
+</html>
